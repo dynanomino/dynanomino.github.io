@@ -1,5 +1,6 @@
 # Personal Portfolio Website
 
-Hi, welcome to my personal portfolio repo! Visit <put_link_here>!
+Hi, welcome to my personal portfolio repo. [Visit my website here!](dynanomino.github.io)
 
-<put_screenshot_here>
+<img width="1200" height="630" alt="og_image" src="https://github.com/user-attachments/assets/cb637e00-30e2-418c-8ff6-f93dfdfcf3b2" />
+
