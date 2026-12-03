@@ -1,0 +1,159 @@
+// Mobile navigation toggle
+document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (toggle && navLinks) {
+        toggle.addEventListener('click', () => {
+            const isExpanded = navLinks.classList.toggle('active');
+            toggle.setAttribute('aria-expanded', isExpanded.toString());
+        });
+    }
+    
+    // Close mobile nav on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+    
+    // Scroll-triggered reveal: each stat-card flies in from the bottom
+    // when it enters the viewport (pure translateY, no opacity fade).
+    // The animation reverses when scrolling away — always plays in the
+    // direction of scroll, not just once.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const statCards = document.querySelectorAll('.about-stats .stat-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                } else {
+                    entry.target.classList.remove('in');
+                }
+            });
+        }, { rootMargin: '0px 0px -15% 0px' });
+        statCards.forEach((card) => observer.observe(card));
+
+        // For cards already in the viewport on page load, delay the trigger
+        // so the user can see the fly-in animation rather than the card
+        // appearing instantly at its final position.
+        statCards.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                setTimeout(() => card.classList.add('in'), 300);
+            }
+        });
+    }
+    
+    // Same scroll-triggered fly-in for every project card inside .projects-grid.
+    // Works for any number of cards — no manual indexing needed.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const projectCards = document.querySelectorAll('.projects-grid .project-card');
+        const projectObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                } else {
+                    entry.target.classList.remove('in');
+                }
+            });
+        }, { rootMargin: '0px 0px -15% 0px' });
+        projectCards.forEach((card) => projectObserver.observe(card));
+
+        // For cards already in the viewport on page load, delay the trigger
+        projectCards.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                setTimeout(() => card.classList.add('in'), 300);
+            }
+        });
+    }
+    
+    // Same scroll-triggered fly-in for every timeline item in .experience section.
+    // Works for any number of items — no manual indexing needed.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const timelineItems = document.querySelectorAll('.experience .timeline-item');
+        const timelineObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                } else {
+                    entry.target.classList.remove('in');
+                }
+            });
+        }, { rootMargin: '0px 0px -15% 0px' });
+        timelineItems.forEach((item) => timelineObserver.observe(item));
+
+        // For items already in the viewport on page load, delay the trigger
+        timelineItems.forEach((item) => {
+            const rect = item.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                setTimeout(() => item.classList.add('in'), 300);
+            }
+        });
+    }
+    
+    // Same scroll-triggered fly-in for every certification card.
+    // Works for any number of items — no manual indexing needed.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const certItems = document.querySelectorAll('.cert-grid .cert-item');
+        const certObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                } else {
+                    entry.target.classList.remove('in');
+                }
+            });
+        }, { rootMargin: '0px 0px -15% 0px' });
+        certItems.forEach((item) => certObserver.observe(item));
+
+        // For items already in the viewport on page load, delay the trigger
+        certItems.forEach((item) => {
+            const rect = item.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                setTimeout(() => item.classList.add('in'), 300);
+            }
+        });
+    }
+
+    // Same scroll-triggered fly-in for every skill category card.
+    // Works for any number of cards — no manual indexing needed.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const skillCards = document.querySelectorAll('.skills-grid .skill-category');
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                } else {
+                    entry.target.classList.remove('in');
+                }
+            });
+        }, { rootMargin: '0px 0px -15% 0px' });
+        skillCards.forEach((card) => skillObserver.observe(card));
+
+        // For cards already in the viewport on page load, delay the trigger
+        skillCards.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                setTimeout(() => card.classList.add('in'), 300);
+            }
+        });
+    }
+    
+    // Smooth scroll offset for fixed nav
+    document.querySelectorAll('a[href^=\"#\"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const offset = 80;
+                const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        });
+    });
+});

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: dynanomino.github.io/sitemap.xml
