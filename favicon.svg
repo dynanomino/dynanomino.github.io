@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32">
+  <defs>
+    <linearGradient id="gearGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00838f"/>
+      <stop offset="100%" style="stop-color:#26a69a"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="20" fill="url(#gearGrad)"/>
+  <circle cx="50" cy="50" r="12" fill="#0a0a0f"/>
+  <circle cx="50" cy="50" r="8" fill="#0a0a0f"/>
+  <!-- Gear teeth -->
+  <rect x="42" y="15" width="16" height="12" rx="2" fill="url(#gearGrad)"/>
+  <rect x="42" y="73" width="16" height="12" rx="2" fill="url(#gearGrad)"/>
+  <rect x="15" y="42" width="12" height="16" rx="2" fill="url(#gearGrad)"/>
+  <rect x="73" y="42" width="12" height="16" rx="2" fill="url(#gearGrad)"/>
+  <rect x="22" y="22" width="12" height="12" rx="2" fill="url(#gearGrad)" transform="rotate(45 28 28)"/>
+  <rect x="66" y="22" width="12" height="12" rx="2" fill="url(#gearGrad)" transform="rotate(45 72 28)"/>
+  <rect x="22" y="66" width="12" height="12" rx="2" fill="url(#gearGrad)" transform="rotate(45 28 72)"/>
+  <rect x="66" y="66" width="12" height="12" rx="2" fill="url(#gearGrad)" transform="rotate(45 72 72)"/>
+</svg>
