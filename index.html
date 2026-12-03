@@ -32,7 +32,11 @@
       "@type": "Person",
       "name": "Danny Wanjohi",
       "url": "https://dynanomino.github.io",
-      "image": "https://dynanomino.github.io/images/0_Danny-Headshot.jpg.webp",
+      "image": {
+        "@type": "ImageObject",
+        "contentUrl": "https://dynanomino.github.io/images/0_Danny-Headshot.jpg.webp",
+        "caption": "Danny Wanjohi"
+      },
       "jobTitle": "Mechatronics Engineer, EIT",
       "worksFor": {
         "@type": "Organization",
@@ -56,26 +60,61 @@
       "@type": "WebSite",
       "name": "Danny Wanjohi: Portfolio",
       "url": "https://dynanomino.github.io",
-      "description": "Mechanical & Mechatronics Engineering portfolio"
+      "description": "Mechanical & Mechatronics Engineering portfolio",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://dynanomino.github.io/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
     }
     </script>
-    <!-- Portfolio -->
+    <!-- BreadcrumbList -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Portfolio",
-      "name": "Danny Wanjohi: Portfolio",
-      "description": "Control systems, robotics, and automation engineering portfolio",
-      "url": "https://dynanomino.github.io",
-      "creator": {
-        "@type": "Person",
-        "name": "Danny Wanjohi"
-      },
-      "inLanguage": "en"
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dynanomino.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About",
+          "item": "https://dynanomino.github.io/#about"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Projects",
+          "item": "https://dynanomino.github.io/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Experience",
+          "item": "https://dynanomino.github.io/#experience"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Skills",
+          "item": "https://dynanomino.github.io/#skills"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Contact",
+          "item": "https://dynanomino.github.io/#contact"
+        }
+      ]
     }
     </script>
-
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>\">
+    
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>\">
     <title>Danny Wanjohi: Mechanical & Mechatronics Engineer</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
