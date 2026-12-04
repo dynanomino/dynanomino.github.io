@@ -120,6 +120,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Same scroll-triggered fly-in for every hero featured card.
+    // Works for any number of cards — no manual indexing needed.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const featuredCards = document.querySelectorAll('.hero-featured-cards .featured-card');
+        const featuredObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                } else {
+                    entry.target.classList.remove('in');
+                }
+            });
+        }, { rootMargin: '0px 0px -15% 0px' });
+        featuredCards.forEach((card) => featuredObserver.observe(card));
+
+        // For cards already in the viewport on page load, delay the trigger
+        featuredCards.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                setTimeout(() => card.classList.add('in'), 300);
+            }
+        });
+    }
+
     // Same scroll-triggered fly-in for every skill category card.
     // Works for any number of cards — no manual indexing needed.
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -156,4 +180,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+        // Theme toggle
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+            });
+        }
 });
