@@ -144,6 +144,7 @@
                 <li><a href="#interview">Spotlight</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#papers">Papers</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact" class="nav-cta">Contact</a></li>
@@ -248,11 +249,57 @@
                         This is done in hope that I can support my local community.
                     </p>
                 </div>
-                <div class="about-stats">
-                    <span class="section-label">Undergraduate</span>
-                    <div class="stat-card"><span class="stat-number">3.85</span><span class="stat-label">GPA, Distinction</span></div>
-                    <div class="stat-card"><span class="stat-number">4x</span><span class="stat-label">Dean's Honour List Recipient</span></div>
-                    <div class="stat-card"><span class="stat-number">2024</span><span class="stat-label">BASc: Mechanical Engineering, Mechatronics Option</span></div>
+                <div class="about-stats-carousel" id="statsCarousel">
+                    <div class="stats-panel-viewport">
+                        <div class="stats-panel-track">
+                            <div class="about-stats-undergrad" id="statsUndergrad">
+                                <span class="section-label">Undergraduate</span>
+                                <div class="stat-card"><span class="stat-number">3.85</span><span class="stat-label">GPA, Distinction</span></div>
+                                <div class="stat-card"><span class="stat-number">4x</span><span class="stat-label">Dean's Honour List Recipient</span></div>
+                                <div class="stat-card"><span class="stat-number">2024</span><span class="stat-label">BASc: Mechanical Engineering, Mechatronics Option</span></div>
+                            </div>
+                            <div class="about-stats-masters" id="statsMasters">
+                                <span class="section-label">Masters</span>
+                                <div class="stat-card"><span class="stat-number">3.92</span><span class="stat-label">GPA, NSERC Scholarship</span></div>
+                                <div class="stat-card"><span class="stat-number">2x</span><span class="stat-label">First Author <br> Research: Sim-to-Real Transfer, Robotics</span></div>
+                                <div class="stat-card"><span class="stat-number">2026</span><span class="stat-label">MASc: Mechanical Engineering</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="stats-scroll-btn stats-scroll-btn-left" id="statsScrollLeft" aria-label="Show Undergraduate stats" type="button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                    </button>
+                    <button class="stats-scroll-btn stats-scroll-btn-right" id="statsScrollRight" aria-label="Show Masters stats" type="button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Papers Section -->
+    <section id="papers" class="section papers">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Papers</span>
+                <h2 class="section-title">Publications</h2>
+            </div>
+            <div class="paper-card">
+                <div class="paper-card-image">
+                    <img src="images/paper-placeholder.png" alt="Sim-to-Real Transfer research paper illustration" width="600" height="400" loading="lazy">
+                </div>
+                <div class="paper-card-content">
+                    <span class="paper-card-date">2026</span>
+                    <h3 class="paper-card-title">Sim-to-Real Transfer for Robotics via Domain Randomization and Adaptive Fine-Tuning</h3>
+                    <p class="paper-card-desc">
+                        This paper explores techniques for bridging the sim-to-real gap in robotics, leveraging domain randomization
+                        and adaptive fine-tuning to transfer control policies learned in simulation to real-world hardware.
+                    </p>
+                    <div class="paper-card-meta">
+                        <span class="paper-card-venue">IEEE ICRA 2026</span>
+                        <span class="paper-card-authors">D. Wanjohi, et al.</span>
+                        <a href="https://doi.org/10.1109/ICRA57147.2026.11100001" class="paper-card-doi" target="_blank" rel="noopener noreferrer">DOI: 10.1109/ICRA57147.2026.11100001</a>
+                    </div>
                 </div>
             </div>
         </div>

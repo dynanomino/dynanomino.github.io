@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // The animation reverses when scrolling away — always plays in the
     // direction of scroll, not just once.
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const statCards = document.querySelectorAll('.about-stats .stat-card');
+        const statCards = document.querySelectorAll('.about-stats-undergrad .stat-card, .about-stats-masters .stat-card');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -167,7 +167,83 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+    // Same scroll-triggered fly-in for the paper card.
+    // Works for any number of cards — no manual indexing needed.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const paperCards = document.querySelectorAll('.paper-card');
+        const paperObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                } else {
+                    entry.target.classList.remove('in');
+                }
+            });
+        }, { rootMargin: '0px 0px -15% 0px' });
+        paperCards.forEach((card) => paperObserver.observe(card));
+
+        // For cards already in the viewport on page load, delay the trigger
+        paperCards.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                setTimeout(() => card.classList.add('in'), 300);
+            }
+        });
+    }
+
+    // Stats carousel scroll buttons
     
+    // Stats carousel scroll buttons
+    const statsUndergrad = document.getElementById('statsUndergrad');
+    const statsMasters = document.getElementById('statsMasters');
+    const statsCarousel = document.getElementById('statsCarousel');
+    const statsScrollRight = document.getElementById('statsScrollRight');
+    const statsScrollLeft = document.getElementById('statsScrollLeft');
+
+    if (statsUndergrad && statsMasters && statsCarousel && statsScrollRight && statsScrollLeft) {
+        let currentPanel = 'undergrad';
+
+        function updateButtons() {
+            if (currentPanel === 'undergrad') {
+                statsScrollLeft.classList.add('disabled');
+                statsScrollRight.classList.remove('disabled');
+            } else {
+                statsScrollLeft.classList.remove('disabled');
+                statsScrollRight.classList.add('disabled');
+            }
+        }
+
+        function triggerFlyIn(panel) {
+            const cards = panel.querySelectorAll('.stat-card');
+            cards.forEach((card, i) => {
+                card.classList.remove('in');
+                setTimeout(() => card.classList.add('in'), i * 120);
+            });
+        }
+
+        statsScrollRight.addEventListener('click', () => {
+            if (currentPanel !== 'masters') {
+                currentPanel = 'masters';
+                statsCarousel.classList.add('active-masters');
+                updateButtons();
+                setTimeout(() => triggerFlyIn(statsMasters), 420);
+            }
+        });
+
+        statsScrollLeft.addEventListener('click', () => {
+            if (currentPanel !== 'undergrad') {
+                currentPanel = 'undergrad';
+                statsCarousel.classList.remove('active-masters');
+                updateButtons();
+                setTimeout(() => triggerFlyIn(statsUndergrad), 420);
+            }
+        });
+
+        // Trigger fly-in for the initial panel on page load
+        triggerFlyIn(statsUndergrad);
+
+        updateButtons();
+    }
     // Smooth scroll offset for fixed nav
     document.querySelectorAll('a[href^=\"#\"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
